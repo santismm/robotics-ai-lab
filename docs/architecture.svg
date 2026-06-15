@@ -1,0 +1,150 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #070a13; }
+      .surface { fill: #0b0f19; }
+      .surface2 { fill: #0f1525; }
+      .line { stroke: #1b2336; }
+      .lstrong { stroke: #2a3550; }
+      .ink { fill: #f8fafc; }
+      .fg { fill: #dbe2ee; }
+      .muted { fill: #93a1b8; }
+      .faint { fill: #5d6b85; }
+      .cyan { fill: #22d3ee; }
+      .blue { fill: #3b82f6; }
+      .emerald { fill: #10b981; }
+      .t-title { font-family: 'Space Grotesk','Inter',system-ui,sans-serif; font-weight: 700; }
+      .t-body { font-family: 'Inter',system-ui,sans-serif; }
+      .t-mono { font-family: 'JetBrains Mono',ui-monospace,monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="600"/>
+
+  <!-- Title -->
+  <text class="ink t-title" x="48" y="58" font-size="30">robotics-ai-lab</text>
+  <text class="muted t-mono" x="48" y="84" font-size="14">Perception . Planning . Simulation . Control . HRI  /  offline 2D grid-world autonomy</text>
+  <line class="lstrong" x1="48" y1="100" x2="952" y2="100" stroke-width="1"/>
+
+  <!-- Pipeline stages -->
+  <!-- coordinates for 5 boxes -->
+  <!-- Box helper layout: y=150 h=96 w=150 -->
+
+  <!-- 1 Command (HRI) -->
+  <g>
+    <rect class="surface2" x="40" y="150" width="160" height="100" rx="10" stroke="#2a3550" stroke-width="1.5"/>
+    <text class="cyan t-mono" x="56" y="178" font-size="12">01 / HRI</text>
+    <text class="ink t-title" x="56" y="204" font-size="17">Command</text>
+    <text class="muted t-body" x="56" y="226" font-size="12">parse phrase</text>
+    <text class="muted t-mono" x="56" y="242" font-size="11">"go to the goal"</text>
+  </g>
+
+  <!-- 2 World / Perception -->
+  <g>
+    <rect class="surface2" x="240" y="150" width="170" height="100" rx="10" stroke="#2a3550" stroke-width="1.5"/>
+    <text class="cyan t-mono" x="256" y="178" font-size="12">02 / SENSE</text>
+    <text class="ink t-title" x="256" y="204" font-size="17">World + Perception</text>
+    <text class="muted t-body" x="256" y="226" font-size="12">occupancy grid,</text>
+    <text class="muted t-body" x="256" y="242" font-size="12">ray-cast sensor</text>
+  </g>
+
+  <!-- 3 Planning (A*) -->
+  <g>
+    <rect class="surface2" x="450" y="150" width="160" height="100" rx="10" stroke="#2a3550" stroke-width="1.5"/>
+    <text class="cyan t-mono" x="466" y="178" font-size="12">03 / PLAN</text>
+    <text class="ink t-title" x="466" y="204" font-size="17">Planning</text>
+    <text class="emerald t-mono" x="466" y="226" font-size="13">A* search</text>
+    <text class="muted t-body" x="466" y="242" font-size="12">shortest path</text>
+  </g>
+
+  <!-- 4 Control -->
+  <g>
+    <rect class="surface2" x="650" y="150" width="150" height="100" rx="10" stroke="#2a3550" stroke-width="1.5"/>
+    <text class="cyan t-mono" x="666" y="178" font-size="12">04 / ACT</text>
+    <text class="ink t-title" x="666" y="204" font-size="17">Control</text>
+    <text class="muted t-body" x="666" y="226" font-size="12">waypoint</text>
+    <text class="muted t-body" x="666" y="242" font-size="12">follower</text>
+  </g>
+
+  <!-- 5 Trajectory -->
+  <g>
+    <rect class="surface2" x="840" y="150" width="120" height="100" rx="10" stroke="#2a3550" stroke-width="1.5"/>
+    <text class="cyan t-mono" x="856" y="178" font-size="12">05 / OUT</text>
+    <text class="ink t-title" x="856" y="204" font-size="17">Trajectory</text>
+    <text class="muted t-body" x="856" y="226" font-size="12">executed</text>
+    <text class="muted t-body" x="856" y="242" font-size="12">path + log</text>
+  </g>
+
+  <!-- arrows between boxes -->
+  <line class="line" x1="200" y1="200" x2="238" y2="200" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+  <line class="line" x1="410" y1="200" x2="448" y2="200" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+  <line class="line" x1="610" y1="200" x2="648" y2="200" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+  <line class="line" x1="800" y1="200" x2="838" y2="200" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Grid-world concept panel -->
+  <rect class="surface" x="40" y="300" width="430" height="252" rx="12" stroke="#1b2336" stroke-width="1.5"/>
+  <text class="muted t-mono" x="60" y="330" font-size="12">GRID-WORLD CONCEPT</text>
+
+  <!-- mini grid 8x6 -->
+  <g transform="translate(60,346)">
+    <!-- draw cells -->
+    <!-- background -->
+    <rect class="surface2" x="0" y="0" width="384" height="180"/>
+    <!-- walls (faint) -->
+    <rect class="faint" x="96" y="0" width="48" height="120" opacity="0.5"/>
+    <rect class="faint" x="240" y="60" width="48" height="120" opacity="0.5"/>
+    <rect class="faint" x="48" y="120" width="48" height="60" opacity="0.5"/>
+    <!-- grid lines -->
+    <g stroke="#1b2336" stroke-width="1">
+      <line x1="48" y1="0" x2="48" y2="180"/>
+      <line x1="96" y1="0" x2="96" y2="180"/>
+      <line x1="144" y1="0" x2="144" y2="180"/>
+      <line x1="192" y1="0" x2="192" y2="180"/>
+      <line x1="240" y1="0" x2="240" y2="180"/>
+      <line x1="288" y1="0" x2="288" y2="180"/>
+      <line x1="336" y1="0" x2="336" y2="180"/>
+      <line x1="0" y1="60" x2="384" y2="60"/>
+      <line x1="0" y1="120" x2="384" y2="120"/>
+    </g>
+    <rect x="0" y="0" width="384" height="180" fill="none" stroke="#2a3550" stroke-width="1.5"/>
+    <!-- path 'o' markers cyan -->
+    <g fill="none" stroke="#22d3ee" stroke-width="2.5">
+      <circle cx="24" cy="30" r="7"/>
+      <circle cx="72" cy="30" r="7"/>
+      <circle cx="72" cy="90" r="7"/>
+      <circle cx="72" cy="150" r="7"/>
+      <circle cx="168" cy="150" r="7"/>
+      <circle cx="216" cy="150" r="7"/>
+      <circle cx="216" cy="90" r="7"/>
+      <circle cx="216" cy="30" r="7"/>
+      <circle cx="312" cy="30" r="7"/>
+    </g>
+    <!-- start emerald, goal blue -->
+    <circle cx="24" cy="30" r="11" fill="#10b981" opacity="0.3"/>
+    <text class="emerald t-mono" x="24" y="35" font-size="14" text-anchor="middle" font-weight="700">S</text>
+    <circle cx="312" cy="30" r="11" fill="#3b82f6" opacity="0.3"/>
+    <text class="blue t-mono" x="312" y="35" font-size="14" text-anchor="middle" font-weight="700">G</text>
+  </g>
+  <text class="faint t-mono" x="60" y="544" font-size="11">o path   S start   G goal   [] wall</text>
+
+  <!-- Design principles panel -->
+  <rect class="surface" x="490" y="300" width="470" height="252" rx="12" stroke="#1b2336" stroke-width="1.5"/>
+  <text class="muted t-mono" x="510" y="330" font-size="12">DESIGN PRINCIPLES</text>
+
+  <g class="t-body" font-size="14">
+    <circle class="cyan" cx="518" cy="364" r="4"/>
+    <text class="fg" x="534" y="369">Deterministic, offline — no hardware, network, or keys</text>
+    <circle class="cyan" cx="518" cy="398" r="4"/>
+    <text class="fg" x="534" y="403">Pure Python standard library (no numpy / matplotlib)</text>
+    <circle class="cyan" cx="518" cy="432" r="4"/>
+    <text class="fg" x="534" y="437">A* with admissible heuristic -&gt; provably shortest path</text>
+    <circle class="cyan" cx="518" cy="466" r="4"/>
+    <text class="fg" x="534" y="471">Rule-based HRI: auditable, with a hard "stop" override</text>
+    <circle class="cyan" cx="518" cy="500" r="4"/>
+    <text class="fg" x="534" y="505">Controller validates every step — no walking through walls</text>
+  </g>
+  <text class="faint t-mono" x="510" y="540" font-size="11">src/robotics_lab: world . perception . planning . control . hri . simulate</text>
+</svg>

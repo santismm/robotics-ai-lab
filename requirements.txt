@@ -1,0 +1,4 @@
+# Core has no runtime dependencies — it runs on the Python standard library.
+# Development / CI:
+pytest>=8
+ruff>=0.6
